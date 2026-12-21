@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex, nofollow">
+<title>Coramdeon 홈페이지 시안 5종</title>
+<meta name="description" content="코람데온 홈페이지 시안 5종. 도쿄의 일상에서 괴산 한옥까지의 여정을 다섯 가지 연출로 담았습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0b0b0a; --ink2:#141412; --paper:#efe8da; --mute:#a39c8d; --line:rgba(239,232,218,.16); --gold:#c8a567; --ease:cubic-bezier(.16,1,.3,1); }
+  * { box-sizing:border-box; margin:0; }
+  html { background:var(--ink); color:var(--paper); -webkit-font-smoothing:antialiased; }
+  body { font-family:"Noto Serif KR", serif; font-weight:300; line-height:1.7; min-height:100vh; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .en { font-family:"Cormorant Garamond", serif; letter-spacing:.02em; }
+  .wrap { width:min(1320px, 100% - 2 * clamp(20px, 5vw, 72px)); margin-inline:auto; }
+
+  header { padding:clamp(28px,4vw,48px) 0 0; display:flex; justify-content:space-between; align-items:baseline; gap:24px; }
+  .brand { font-size:clamp(18px,1.6vw,22px); letter-spacing:.32em; text-transform:uppercase; }
+  .brand small { display:block; font-size:.62em; letter-spacing:.3em; color:var(--gold); margin-top:6px; }
+  .tag { font-size:13px; color:var(--mute); text-align:right; }
+
+  .hero { padding:clamp(64px,11vw,160px) 0 clamp(48px,7vw,96px); position:relative; }
+  .hero h1 { font-family:"Cormorant Garamond", serif; font-weight:300; font-size:clamp(44px,8.6vw,136px); line-height:.98; letter-spacing:-.01em; }
+  .hero h1 em { font-style:italic; color:var(--gold); }
+  .hero p { margin-top:clamp(24px,3vw,40px); max-width:34em; font-size:clamp(15px,1.15vw,17px); color:#d6cfc0; }
+  .route { margin-top:clamp(28px,4vw,56px); display:flex; flex-wrap:wrap; gap:10px 0; font-size:13px; letter-spacing:.18em; color:var(--mute); }
+  .route span { display:inline-flex; align-items:center; }
+  .route span + span::before { content:""; width:clamp(18px,3vw,44px); height:1px; background:var(--line); margin:0 14px; }
+  .route b { color:var(--paper); font-weight:400; }
+
+  .list { border-top:1px solid var(--line); }
+  .item { display:grid; grid-template-columns:minmax(64px,.5fr) 3.1fr 2.6fr; gap:clamp(18px,3vw,48px); align-items:center; padding:clamp(26px,3.2vw,44px) 0; border-bottom:1px solid var(--line); position:relative; }
+  .item .no { font-family:"Cormorant Garamond", serif; font-size:clamp(30px,3.4vw,52px); font-weight:300; color:var(--mute); transition:color .6s var(--ease); }
+  .item h2 { font-family:"Cormorant Garamond", serif; font-weight:400; font-size:clamp(28px,3.3vw,50px); line-height:1.08; transition:transform .8s var(--ease); }
+  .item h2 span { display:block; font-family:"Noto Serif KR", serif; font-weight:300; font-size:clamp(14px,1.05vw,16px); color:var(--gold); letter-spacing:.06em; margin-top:10px; }
+  .item p { font-size:clamp(14px,1vw,15.5px); color:#cfc8b9; margin-top:14px; max-width:32em; }
+  .item ul { list-style:none; padding:0; margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .item li { font-size:12px; letter-spacing:.06em; color:var(--mute); border:1px solid var(--line); border-radius:99px; padding:3px 12px; }
+  .thumb { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:2px; background:var(--ink2); }
+  .thumb img, .thumb video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.06); transition:transform 1.6s var(--ease), opacity .8s var(--ease); }
+  .thumb video { opacity:0; }
+  .thumb::after { content:"열어 보기"; position:absolute; right:16px; bottom:14px; font-size:12px; letter-spacing:.2em; padding:8px 16px; border:1px solid rgba(239,232,218,.55); border-radius:99px; background:rgba(11,11,10,.35); backdrop-filter:blur(6px); opacity:0; transform:translateY(8px); transition:.6s var(--ease); }
+  .item:hover .thumb img, .item:focus-visible .thumb img { transform:scale(1); }
+  .item:hover .thumb video.on { opacity:1; transform:scale(1); }
+  .item:hover .thumb::after, .item:focus-visible .thumb::after { opacity:1; transform:none; }
+  .item:hover .no { color:var(--gold); }
+  .item:hover h2 { transform:translateX(10px); }
+  .item:focus-visible { outline:1px solid var(--gold); outline-offset:6px; }
+
+  footer { padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px); display:grid; grid-template-columns:1fr 1fr; gap:24px; font-size:13px; color:var(--mute); }
+  footer p + p { text-align:right; }
+  .note { margin-top:clamp(36px,5vw,64px); padding:clamp(20px,2.4vw,32px); border:1px solid var(--line); font-size:14px; color:#cfc8b9; display:grid; grid-template-columns:auto 1fr; gap:8px 24px; }
+  .note dt { color:var(--gold); letter-spacing:.08em; white-space:nowrap; }
+
+  @media (max-width: 860px) {
+    .item { grid-template-columns:1fr; gap:14px; }
+    .item .no { font-size:26px; }
+    .thumb { order:-1; }
+    .thumb::after { opacity:1; transform:none; }
+    footer { grid-template-columns:1fr; } footer p + p { text-align:left; }
+    .tag { display:none; }
+    .note { grid-template-columns:1fr; gap:2px; } .note dd { margin:0 0 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand en">Coramdeon<small>Build True.</small></div>
+    <div class="tag">홈페이지 시안 5종 · 2026.12</div>
+  </header>
+
+  <section class="hero">
+    <h1 class="en">Five ways<br>to open <em>the gate.</em></h1>
+    <p>같은 이야기를 다섯 가지 연출로 담았습니다. 도쿄의 평범한 평일에서 출발해 구름을 건너고, 청주공항의 마중을 지나, 괴산의 숲과 한옥 대문 앞에 서기까지. 마음에 드는 문을 골라 주세요.</p>
+    <div class="route" aria-label="여정">
+      <span><b>도쿄</b>&nbsp;일상</span><span><b>비행</b>&nbsp;구름 위</span><span><b>청주공항</b>&nbsp;마중</span><span><b>괴산</b>&nbsp;숲과 호수</span><span><b>한옥</b>&nbsp;하루 한 팀</span>
+    </div>
+  </section>
+
+  <nav class="list" aria-label="시안 목록">
+    <a class="item" href="01-montfort/">
+      <div class="no en">01</div>
+      <div><h2 class="en">The Passage<span>구름을 통과하는 한 장의 화면</span></h2>
+        <p>화면 뒤에 고정된 3D 장면 하나를 스크롤로 통과합니다. 장면 사이를 구름이 뜯겨 나가며 잇고, 마지막에 한옥 대문이 스크롤에 맞춰 열립니다. 가장 장대하고 영화적인 안.</p>
+        <ul><li>참고 mont-fort.com</li><li>three.js</li><li>구름 전환</li><li>프레임 스크롤</li></ul></div>
+      <div class="thumb"><img src="shared/seq/v2_flight/poster_end.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="shared/video/v2_flight.mp4"></video></div>
+    </a>
+    <a class="item" href="02-cornrevolution/">
+      <div class="no en">02</div>
+      <div><h2 class="en">Chapters<span>탄성으로 넘기는 다섯 챕터</span></h2>
+        <p>휠 한 번에 한 장면씩, 탄성 있게 넘어갑니다. 챕터는 사선으로 갈리며 바뀌고, 화면은 포인터를 따라 입체로 움직입니다. 가장 실험적이고 인터랙티브한 안.</p>
+        <ul><li>참고 cornrevolution.resn.global</li><li>three.js</li><li>사선 전환</li><li>핫스팟</li></ul></div>
+      <div class="thumb"><img src="shared/img/s4_lake@1200.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="shared/video/v4_goesan.mp4"></video></div>
+    </a>
+    <a class="item" href="03-rainforest/">
+      <div class="no en">03</div>
+      <div><h2 class="en">One World<span>가로로 이어진 하나의 풍경</span></h2>
+        <p>도쿄에서 한옥까지가 한 장의 긴 풍경으로 이어집니다. 사진을 여러 겹으로 나눠 깊이를 만들고, 이동할 때 화면이 살짝 기울며 흐릅니다. 가장 몰입감 있는 탐험형 안.</p>
+        <ul><li>참고 rainforest (IMM)</li><li>다겹 시차</li><li>가로 월드</li><li>프레임 스크롤</li></ul></div>
+      <div class="thumb"><img src="shared/img/s1_office@1200.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="shared/video/v1_tokyo.mp4"></video></div>
+    </a>
+    <a class="item" href="04-genesis/">
+      <div class="no en">04</div>
+      <div><h2 class="en">The Film<span>절제된 브랜드 필름</span></h2>
+        <p>여정 다섯 장면이 필름처럼 흐르고 진행 막대가 차오릅니다. 검정과 여백, 큰 사진과 얇은 글자. 참고로 주신 제네시스의 문법에 가장 가까운, 가장 정돈된 안.</p>
+        <ul><li>참고 genesis.com</li><li>필름 히어로</li><li>패럴랙스</li><li>프레임 스크롤</li></ul></div>
+      <div class="thumb"><img src="shared/seq/v3_airport/poster.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="shared/video/v3_airport.mp4"></video></div>
+    </a>
+    <a class="item" href="05-aurelia/">
+      <div class="no en">05</div>
+      <div><h2 class="en">The Gate<span>문을 여는 부티크 호텔</span></h2>
+        <p>화면이 열리고, 문짝이 열리고, 마지막에는 스크롤로 직접 한옥 대문을 엽니다. 낮과 밤을 오가는 따뜻한 색, 둥근 창과 흩어지는 사진들. 가장 서정적인 안.</p>
+        <ul><li>참고 hotelaurelia.online</li><li>문 열림</li><li>낮/밤 전환</li><li>프레임 스크롤</li></ul></div>
+      <div class="thumb"><img src="shared/seq/v5_hanok/poster.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="shared/video/v5_hanok.mp4"></video></div>
+    </a>
+  </nav>
+
+  <dl class="note">
+    <dt>언어</dt><dd>각 시안 상단에서 한국어와 일본어를 바꿔 볼 수 있습니다.</dd>
+    <dt>이미지</dt><dd>모든 사진과 영상은 시안용 AI 연출 이미지입니다. 실제 장소와 시설은 촬영본으로 교체합니다.</dd>
+    <dt>상담</dt><dd>상담 신청 양식은 모양만 있으며 실제로 전송되지 않습니다.</dd>
+  </dl>
+
+  <footer>
+    <p class="en">Coramdeon Co., Ltd. · Build True.</p>
+    <p>제작 탱탱소프트</p>
+  </footer>
+</div>
+<script>
+  // 포인터를 올린 항목만 영상을 받아 재생 (모바일·절전에서는 받지 않음)
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) document.querySelectorAll('.item').forEach(a => {
+    const v = a.querySelector('video');
+    a.addEventListener('pointerenter', () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('on')).catch(() => {}); });
+    a.addEventListener('pointerleave', () => { v.pause(); v.classList.remove('on'); });
+  });
+</script>
+</body>
+</html>
